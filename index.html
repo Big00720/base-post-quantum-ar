@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base والتوقيعات بعد الكمّي — شرح بالعربي (2027)</title>
+<meta name="description" content="Base جهزت مجموعة عمل بـ33 عضو لتوقيعات تقاوم الكمبيوتر الكمّي، بهدف Q1 2027. شرح عربي بسيط: التوقيع إيه، والخطر إيه، وإمتى الخطوات، وإيه اللي تعمله دلوقتي (ولا حاجة).">
+<meta name="theme-color" content="#0052ff">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Base والتوقيعات بعد الكمّي — شرح بالعربي">
+<meta property="og:description" content="التوقيع إيه، والكمبيوتر الكمّي بيغيّر إيه، وخطة Base لـ2027 — من غير تهويل ومن غير وعود.">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230052ff'/><circle cx='50' cy='50' r='20' fill='white'/></svg>">
+<style>
+  :root{
+    --ink:#0b0d12; --muted:#5b6472; --line:#e5e8ef; --bg:#ffffff;
+    --panel:#f7f8fb; --blue:#0052ff; --blue-soft:#eef3ff;
+    --warn:#a3231b; --warn-soft:#fdf1f0; --warn-line:#f3cfcb;
+    --ok:#0a6b45; --ok-soft:#eefaf4; --ok-line:#c9ebda;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.95;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:0 20px 80px}
+  a{color:var(--blue); text-decoration:none; border-bottom:1px solid #cddbff}
+  a:hover{border-bottom-color:var(--blue)}
+  h1,h2,h3{line-height:1.4; margin:0 0 12px}
+  h1{font-size:2rem; letter-spacing:-.3px}
+  h2{font-size:1.42rem; margin-top:0}
+  h3{font-size:1.1rem; margin-top:26px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px; padding-inline-start:22px}
+  li{margin-bottom:9px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.86em; background:var(--panel); border:1px solid var(--line);
+    padding:1px 6px; border-radius:6px; direction:ltr; display:inline-block;
+    max-width:100%; overflow-wrap:anywhere;
+  }
+  .ltr{direction:ltr; unicode-bidi:isolate}
+
+  /* ---------- header ---------- */
+  header{padding:52px 0 34px; border-bottom:1px solid var(--line); margin-bottom:40px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:.82rem; color:var(--blue);
+    background:var(--blue-soft); border-radius:999px; padding:5px 14px; margin-bottom:18px; font-weight:600}
+  .kicker span{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .lead{font-size:1.1rem; color:var(--muted); max-width:60ch}
+  .facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .fact{border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:.88rem; color:var(--muted); background:#fff}
+  .fact b{color:var(--ink); font-weight:600}
+
+  /* ---------- toc ---------- */
+  nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; margin-bottom:46px}
+  nav.toc p{margin:0 0 10px; font-weight:600; font-size:.95rem}
+  nav.toc ol{margin:0; padding-inline-start:20px; font-size:.95rem; columns:2; column-gap:26px}
+  nav.toc li{margin-bottom:4px}
+  nav.toc a{border:none}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:54px; scroll-margin-top:20px}
+  .num{display:inline-block; font-size:.78rem; font-weight:700; color:var(--blue);
+    background:var(--blue-soft); border-radius:8px; padding:2px 9px; margin-bottom:10px}
+  .hr{height:1px; background:var(--line); margin:46px 0}
+
+  /* ---------- boxes ---------- */
+  .box{border-radius:var(--radius); padding:20px 22px; margin:22px 0; border:1px solid var(--line); background:var(--panel)}
+  .box h3{margin:0 0 8px; font-size:1.02rem}
+  .box p:last-child, .box ul:last-child{margin-bottom:0}
+  .warn{background:var(--warn-soft); border-color:var(--warn-line)}
+  .warn h3{color:var(--warn)}
+  .ok{background:var(--ok-soft); border-color:var(--ok-line)}
+  .ok h3{color:var(--ok)}
+
+  /* ---------- steps ---------- */
+  ol.steps{list-style:none; padding:0; counter-reset:s}
+  ol.steps>li{position:relative; padding-inline-start:46px; margin-bottom:22px; counter-increment:s}
+  ol.steps>li::before{
+    content:counter(s); position:absolute; inset-inline-start:0; top:2px;
+    width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff;
+    font-size:.9rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    font-family:system-ui,sans-serif;
+  }
+  ol.steps>li b{display:block; margin-bottom:2px}
+
+  /* ---------- diagram ---------- */
+  .diagram{border:1px solid var(--line); border-radius:var(--radius); padding:22px 18px; margin:26px 0; background:#fff}
+  .diagram .cap{font-size:.84rem; color:var(--muted); text-align:center; margin:14px 0 0}
+  .flow{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap}
+  .node{flex:1 1 0; min-width:0; text-align:center; border:1px solid var(--line);
+    border-radius:10px; padding:12px 8px; font-size:.84rem; line-height:1.5; background:var(--panel)}
+  .flow{flex-wrap:nowrap}
+  .node b{display:block; font-size:.95rem; margin-bottom:2px}
+  .arrow{color:#9aa3b2; font-size:1.2rem; padding:0 2px}
+  .diagram.risk .node{background:var(--warn-soft); border-color:var(--warn-line)}
+  .diagram.risk .arrow{color:#d79b95}
+
+  /* ---------- network compare ---------- */
+  .nets{display:flex; gap:14px; flex-wrap:wrap}
+  .net{flex:1 1 220px; border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--panel)}
+  .net.hl{border-color:#b9cdff; background:var(--blue-soft)}
+  .net b{display:block; margin-bottom:6px}
+  .net .addr{font-family:ui-monospace,monospace; font-size:.78rem; color:var(--muted); direction:ltr; text-align:left}
+
+  /* ---------- table ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin:20px 0; font-size:.94rem}
+  .tbl th,.tbl td{text-align:start; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl th{font-weight:600; background:var(--panel); font-size:.88rem}
+  .tbl td:first-child{white-space:nowrap; font-weight:600}
+
+  /* ---------- checklist ---------- */
+  ul.check{list-style:none; padding:0}
+  ul.check li{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px}
+  ul.check input{margin-top:9px; width:18px; height:18px; accent-color:var(--blue); flex:none}
+
+  /* ---------- misc ---------- */
+  .tag{display:inline-block; font-size:.76rem; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--warn-soft); color:var(--warn); margin-inline-end:6px}
+  .tag.ok{background:var(--ok-soft); color:var(--ok)}
+  footer{border-top:1px solid var(--line); padding-top:26px; font-size:.9rem; color:var(--muted)}
+  footer ul{padding-inline-start:20px}
+  .q{border-inline-start:3px solid var(--blue); padding-inline-start:16px; margin:22px 0; color:var(--ink)}
+  /* personal invite block: deliberately plain, not a call to action */
+  .invite{background:#fff; border:1px dashed var(--line); margin-top:34px}
+  .invite h3{font-size:1rem; color:var(--ink)}
+  .invite p{font-size:.92rem; color:var(--muted); margin-bottom:10px}
+  .invite .invite-link{margin:12px 0 10px; font-size:.9rem; word-break:break-all; text-align:start}
+  .invite .invite-link a{color:var(--muted); border-bottom-color:var(--line)}
+  .invite .fine{font-size:.82rem; margin-bottom:0}
+  @media (max-width:600px){
+    body{font-size:16px}
+    h1{font-size:1.65rem}
+    nav.toc ol{columns:1}
+    header{padding-top:36px}
+    .arrow{display:none}
+    .flow{flex-wrap:wrap}
+    .node{flex:1 1 100%}
+    /* tables become stacked blocks so the value column gets the full width */
+    .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block; width:100%}
+    .tbl tr:first-child{display:none}
+    .tbl tr{border-bottom:1px solid var(--line); padding:12px 0}
+    .tbl td,.tbl th{border:none; padding:0 0 4px; text-align:start}
+    .tbl td:first-child{color:var(--blue); font-size:.95rem}
+  }
+
+  .members{display:flex; flex-wrap:wrap; gap:8px; direction:ltr; margin:0 0 18px; padding:0}
+  .members span{font-size:.84rem; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 11px; white-space:nowrap}
+  .box ul li:last-child{margin-bottom:0}
+
+  @media (max-width:560px){
+    h1{font-size:1.7rem}
+    .tbl{font-size:.9rem}
+    .tbl th,.tbl td{padding:9px 8px}
+    .tbl td:first-child{white-space:normal}
+    nav.toc ol{columns:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span></span>شرح · مش نصيحة مالية</div>
+  <h1>Base والتوقيعات بعد الكمّي</h1>
+  <p class="lead">Base بدأت تجهّز الشبكة لتوقيعات جديدة تقاوم الكمبيوتر الكمّي، ومعاها 33 شركة من أكبر الأسماء في المجال. الصفحة دي بتشرح التوقيع إيه أصلًا، وإيه اللي الكمبيوتر الكمّي بيغيّره، وإمتى الخطوات — من غير تهويل، ومن غير وعود.</p>
+  <div class="facts">
+    <div class="fact">الوضع النهاردة: <b>مفيش حاجة تعملها</b></div>
+    <div class="fact">توقيعات جديدة: <b>من Q1 2027</b></div>
+    <div class="fact">كل الطبقات: <b>H1 2027</b></div>
+    <div class="fact">آخر تحديث: <b>ديسمبر 2026</b></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="محتويات الصفحة">
+  <p>اللي في الصفحة</p>
+  <ol>
+    <li><a href="#summary">الخلاصة في 30 ثانية</a></li>
+    <li><a href="#signature">التوقيع إيه، وليه هو الحماية</a></li>
+    <li><a href="#quantum">الكمبيوتر الكمّي بيغيّر إيه</a></li>
+    <li><a href="#group">Base عملت إيه</a></li>
+    <li><a href="#timeline">الخطة والمواعيد</a></li>
+    <li><a href="#you">يعني إيه لو معاك فلوس على Base</a></li>
+    <li><a href="#now">تعمل إيه دلوقتي</a></li>
+    <li><a href="#build">لو بتبني على Base</a></li>
+    <li><a href="#sources">المصادر</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <div class="num">01</div>
+  <h2>الخلاصة في 30 ثانية</h2>
+  <div class="box ok">
+    <h3>أربع نقط بس</h3>
+    <ul>
+      <li>Base شكّلت <b>مجموعة عمل للتوقيعات بعد الكمّية</b> مع <b>33 عضو مؤسس</b> من المحافظ والمنصات وبروتوكولات DeFi والبنية التحتية.</li>
+      <li>أغلب الحسابات النهاردة بتستخدم <b>نوع توقيع ممكن كمبيوتر كمّي يكسرها يوم من الأيام</b>، وساعتها يقدر حد تاني يوقّع بدالك.</li>
+      <li>المستهدف <b>دعم حسابات بعد كمّية من بداية 2027 (Q1)</b>، و<b>المنظومة كلها في النص الأول من 2027 (H1)</b>.</li>
+      <li><b>المستخدم مطلوب منه ولا حاجة النهاردة.</b> لا تحويل فلوس، ولا تغيير محفظة.</li>
+    </ul>
+  </div>
+  <p>المواعيد دي أهداف معلنة، وممكن تتأخر. اللي مش هدف ومش قابل للتأجيل هو الشغل الهندسي نفسه، وده اللي الخبر بيتكلم عنه.</p>
+</section>
+
+<section id="signature">
+  <div class="num">02</div>
+  <h2>التوقيع إيه، وليه هو الحماية</h2>
+  <p>كل مرة توافق على دفع أو تداول، محفظتك <b>بتوقّع</b> الطلب. التوقيع ده هو إثبات إن الطلب جاي منك انت، مش من أي حد تاني.</p>
+  <p>الفكرة ببساطة: المحفظة بتحتفظ بمفتاح خاص (سري، مبيخرجش منها)، وبيتبني منه مفتاح عام (عنوانك). التوقيع بيتعمل بالمفتاح الخاص، وأي حد — الشبكة أو العقد — بيتأكد منه بالمفتاح العام. من غير توقيع صحيح، مفيش معاملة بتتنفذ.</p>
+
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>انت تأمر</b>من تطبيق أو موقع</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>المحفظة توقّع</b>بمفتاحك الخاص</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>العقد يتحقق</b>بالمفتاح العام</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>تنفيذ</b>على Base</div>
+    </div>
+    <p class="cap">مفيش توقيع = مفيش تنفيذ. ده اللي بيمنع أي حد يحرّك فلوسك من غير إذنك.</p>
+  </div>
+
+  <p>الحماية كلها واقفة على حاجة واحدة: <b>إن حد تاني ما يقدرش يزوّر التوقيع</b>. طول ما ده صحيح، مفتاحك الخاص في محفظتك، ومحدش يقدر يوقّع بدالك — لا موقع، ولا منصة، ولا اللي شايف عنوانك.</p>
+</section>
+
+<section id="quantum">
+  <div class="num">03</div>
+  <h2>الكمبيوتر الكمّي بيغيّر إيه</h2>
+  <p>أغلب البلوكشين — وBase منها — بتستخدم نوع توقيع اسمه <b>التوقيع بالمنحنى الإهليلجي (ECC)</b>. النوع ده آمن جدًا قدام الكمبيوتر العادي، بس <b>الكمبيوتر الكمّي ممكن يكسرها يوم من الأيام</b>.</p>
+  <p>لو حصل ده، الخطر مش إن حد يخمّن كلمة سر. الخطر إن حد يقدر <b>يستنتج مفتاحك الخاص من مفتاحك العام</b>، وبعد كده يوقّع بدالك — يعني يبعت فلوسك من غير ما يعرف كلمات الاسترداد، ومن غير ما يلمس محفظتك.</p>
+
+  <div class="box warn">
+    <h3>خطر مستقبلي، مش خطر النهاردة</h3>
+    <p>مفيش كمبيوتر كمّي النهاردة قادر على ده. وفي 2 ديسمبر 2026 وكالة الأمن القومي الأمريكية (NSA) طلبت من مشغّلي الأنظمة الحساسة يسرّعوا الانتقال للتشفير بعد الكمّي، وفي نفس الوقت بيان مشترك بين جهات أمريكية قال إن التطورات الأخيرة <b>«مش خطر فوري ومنتشر»</b> على التشفير اللي اتقيّم. الاتنين صح مع بعض: المشكلة مش بكرة، بس ترقية تشفير شبكة شغّالة ومفتوحة بتاخد سنين — وعشان كده بتتعمل دلوقتي وهي لسه في وقت.</p>
+  </div>
+  <p>وفيه فرق مهم: التشفير مش في مكان واحد. فيه التوقيع في المحفظة، والتحقق منه في العقود، والجسور بين الشبكات، والتواصل بين النودز، والإجماع نفسه. عشان كده Base بتقول إن الحل مش «تحديث محفظة»، الحل تغيير في <b>كل الطبقات</b>.</p>
+</section>
+
+<section id="group">
+  <div class="num">04</div>
+  <h2>Base عملت إيه: مجموعة عمل بـ33 عضو</h2>
+  <p>في 17 ديسمبر 2026 أعلنت Base عن <b>مجموعة عمل للتوقيعات بعد الكمّية</b> (Post-Quantum Working Group) بـ<b>33 عضو مؤسس</b>، بيغطّوا المحافظ، والمنصات، وبروتوكولات DeFi، ومنصات الدفع، ومصدّري الأصول، والجسور، والأوراكلز، والبنية التحتية. المجموعة بتبدأ شغلها في يناير، ومتوقع ينضم لها فرق أكتر.</p>
+
+  <h3>الأعضاء الـ33 زي ما Base كتبتهم</h3>
+  <p class="members"><span>1inch</span><span>Aave</span><span>Aero</span><span>Alchemy</span><span>Axiom</span><span>Bankr</span><span>Clearstar</span><span>Coinbase</span><span>Conduit</span><span>Euler</span><span>Fireblocks</span><span>Gauntlet</span><span>KyberSwap</span><span>Ledger</span><span>LI.FI</span><span>Moonwell</span><span>Morpho</span><span>Multipli</span><span>Phantom</span><span>Privy</span><span>Pyth</span><span>Quicknode</span><span>Rainbow</span><span>RedStone</span><span>Relay</span><span>Sky</span><span>Spark</span><span>Steakhouse Financial</span><span>Tenderly</span><span>Turnkey</span><span>Uniswap</span><span>Veranta</span><span>Wirex</span></p>
+
+  <h3>المجموعة هتعمل إيه بالظبط</h3>
+  <p>ثلاث أولويات معلنة:</p>
+  <ol class="steps">
+    <li><b>تحديد اللي محتاج يتغير، قبل آخر يناير.</b> كل عضو بيراجع تكاملاته مع Base: إزاي المستخدم بيوقّع، وأنهي عقود بتتحقق من التوقيع، وإزاي الفريق بيوافق على ترقيات العقود.</li>
+    <li><b>اختبار على شبكة الاختبار (testnet).</b> لما الـtestnet تدعم الحسابات الجديدة، الأعضاء يجرّبوا مسارات كاملة من غير فلوس حقيقية: شراء عادي، موافقة اتلغت، وإعادة محاولة بعد اتصال اتقطع.</li>
+    <li><b>دعم الإطلاق على الشبكة الرئيسية، أو الإعلان عن توقيت الجاهزية.</b> كل عضو يلتزم بدعم الحسابات الجديدة وقت إطلاقها على mainnet، أو يقول بوضوح إمتى هيبقى جاهز.</li>
+  </ol>
+  <p>وفي آخر إعلان Base حطّت تنبيه واضح: المشاركة تطوعية وغير ملزمة، ومواعيد الخطة وتوافر الـtestnet أهداف ممكن تتغير، وكل فريق مسؤول عن أمانه وقرارات الإطلاق بتاعته.</p>
+</section>
+<section id="timeline">
+  <div class="num">05</div>
+  <h2>الخطة والمواعيد</h2>
+  <p>الخطة نفسها اتنشرت قبل المجموعة، في 4 ديسمبر 2026، وبتتكلم عن مرحلتين. الفكرة إن التغيير يتم على مراحل عشان الشبكة تفضل شغّالة، وتقدر تتبنى تحسينات جديدة بعد كده من غير ما تعيد كل حاجة.</p>
+
+  <table class="tbl">
+    <tr><th>الوقت</th><th>إيه اللي بيحصل</th></tr>
+    <tr><td>الأسابيع الجاية</td><td>مواصفة تقنية مفصّلة: نوع (أو أنواع) التوقيع الجديدة، وتصميم ترقية الحسابات، والتكلفة وحجم التوقيع، وجدول شبكة الاختبار.</td></tr>
+    <tr><td>Q1 2027</td><td>تفعيل التحقق من التوقيعات بعد الكمّية على Base، بدايةً بالمعايير المعتمدة من NIST، مع مسار يسمح لأصحاب الحسابات ينقلوها لمفاتيح جديدة من غير ما يتغير استخدامهم للشبكة. وشغل مباشر مع المحافظ وشركاء البنية التحتية على شبكة الاختبار، وإرشاد وخطة إيقاف تدريجي للدوال القديمة زي <code>ecrecover</code>.</td></tr>
+    <tr><td>H1 2027</td><td>ترقية باقي طبقات البروتوكول: عمليات التوقيع، والتحقق في الجسور بين الشبكات، والتواصل بين النودز، والإجماع.</td></tr>
+  </table>
+
+  <div class="box">
+    <h3>اقرا المواعيد صح</h3>
+    <p>«Q1 2027» معناه إن الدعم يبدأ يشتغل، مش إن كل محفظة وكل تطبيق هيتحول في يوم واحد. و«H1 2027» معناه النص الأول من السنة، مش تاريخ محدد. أي تاريخ أدق من كده هتلاقيه في منشورات Base الرسمية لما يتعلن.</p>
+  </div>
+</section>
+
+<section id="you">
+  <div class="num">06</div>
+  <h2>يعني إيه لو معاك فلوس على Base</h2>
+  <p>لو انت شخص عادي بتحفظ أو بتتعامل على Base، الخلاصة واحدة: <b>مفيش حاجة مطلوبة منك دلوقتي</b>.</p>
+  <p>Base قالتها بصراحة في المنشورين: مش محتاج تحرّك فلوسك، ومش محتاج تغيّر محفظتك. لما يحين وقت الترقية، المحفظة اللي بتستخدمها هي اللي هتعلن الخطوات، وBase هتنشر الإرشاد على صفحتها الرسمية.</p>
+  <p>وفي تفصيلة بتفرق لناس كتير:</p>
+  <ul>
+    <li><b>محفظة بتحفظها بنفسك:</b> المفاتيح معاك، والقرار بيدك. تابع قنوات محفظتك الرسمية، ومتعملش أي خطوة من فيديو أو رسالة.</li>
+    <li><b>فلوسك في حفظ Coinbase:</b> دي مسؤولية Coinbase، وعندها مسار تحديث منفصل بتعلن عنه هي. متعملش حاجة من نفسك، واسأل دعم Coinbase الرسمي لو عندك سؤال.</li>
+  </ul>
+  <div class="box ok">
+    <h3>اللي بيتغير فعليًا مش محفظتك</h3>
+    <p>الترقية بتخص طريقة التوقيع نفسها. انت ك مستخدم لسه بتوافق على المعاملة من محفظتك زي ما انت؛ اللي بيتغير هو الحساب اللي تحت الطلب. الخبر مش عن سعر، ولا عن عملة جديدة، ولا عن حاجة تكسب منها.</p>
+  </div>
+</section>
+
+<section id="now">
+  <div class="num">07</div>
+  <h2>تعمل إيه دلوقتي</h2>
+  <p>الإجابة القصيرة: <b>ولا حاجة</b>. بس فيه حاجتين يستحقوا وقتك: تفهم الخبر صح، وتحمي نفسك من اللي هيستغلوه.</p>
+
+  <ol class="steps">
+    <li><b>متلمسش فلوسك بسبب الخبر ده.</b> لا تحويل، لا «ترقية»، لا محفظة جديدة، لا «تفعيل الحماية».</li>
+    <li><b>تابع المصدر الرسمي بس:</b> <span class="ltr">base.org/blog</span> وحسابات Base الرسمية، وقنوات محفظتك الرسمية. أي خبر «حماية كمّية» في تعليق أو جروب أو رسالة — مش مصدر.</li>
+    <li><b>اعتبر أي حد بيطلب منك تحرّك فلوس «قبل الكوانتم» نصّاب.</b> Base نفسها نبهت: NSA مطلعتش أي تعليمات ترحيل محافظ، وأي حد بيستشهد بالتحذير عشان يقولك حوّل لـ«عنوان آمن كمّيًا» أو يطلب كلمات الاسترداد — ده نصب.</li>
+    <li><b>افهم إن الخطر مستقبلي والنصب حاضر.</b> أخطر حاجة في الخبر ده إنه يتحول لأداة ضغط: «فلوسك في خطر، حوّل دلوقتي». مفيش استعجال، ومفيش تاريخ نهائي، ومفيش حد محتاج مفاتيحك.</li>
+  </ol>
+
+  <div class="box warn">
+    <h3>علامات خطر، لو شفتها اقفل الصفحة</h3>
+    <ul>
+      <li>حد بيطلب <b>كلمات الاسترداد</b> الـ12، أو صورة ليها، أو يقولك «هنرقّي محفظتك».</li>
+      <li>عنوان جديد بتتبعتله الفلوس «عشان يبقى آمن من الكمبيوتر الكمّي».</li>
+      <li>موقع بيقول إنه من Base أو Coinbase وبيطلب ربط المحفظة والموافقة على سحب الأصول.</li>
+      <li>عدّاد وقت: «متبقّي 24 ساعة وتفلوسك تبقى في خطر».</li>
+    </ul>
+  </div>
+</section>
+
+<section id="build">
+  <div class="num">08</div>
+  <h2>لو بتبني على Base</h2>
+  <p>هنا الخبر يخصك أكتر. Base نشرت ثلاث خطوات تقدر تبدأها النهاردة، من غير أي تغيير في الكود:</p>
+  <ul>
+    <li><b>ارسم خريطة التوقيعات:</b> كل مكان في تطبيقك أو عقودك بيتحقق من توقيع، وأنهي واحد فيهم بيعتمد على <code>ecrecover</code> أو بيفترض شكل توقيع قديم ثابت.</li>
+    <li><b>راجع قابلية الترقية والاعتماديات:</b> أنهي عقود تقدر تتحدث، وأنهي حاجات معتمدة على مزوّد محفظة خارجي، وإزاي المفاتيح الإدارية أو الـmultisig بتتدار.</li>
+    <li><b>اكتب الكود الجديد بمرونة تشفيرية:</b> متحطّش افتراضات صلبة عن نوع توقيع واحد أو حجم توقيع واحد في عقود جديدة.</li>
+  </ul>
+  <p>Base قالت إن مفيش ترحيل مطلوب دلوقتي، وإن المواصفات التقنية وأدوات الـtestnet هتتنشر قبل ما تطلب من حد يشحن تغييرات.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="sources">
+  <h2>المصادر</h2>
+  <p>كل حاجة في الصفحة دي جاية من منشورين رسميين على مدونة Base، واتفتحوا وقت الكتابة:</p>
+  <ul>
+    <li><a href="https://www.base.org/blog/post-quantum-working-group">Introducing the Base Post-Quantum Working Group</a> — 17 ديسمبر 2026: المجموعة، والأعضاء الـ33، والأولويات الثلاث.</li>
+    <li><a href="https://www.base.org/blog/post-quantum-roadmap">How Base Is Moving to Post-Quantum Security in 2027</a> — 4 ديسمبر 2026: الخطة والمواعيد، واللي بيقدر يعمله المستخدم والبنّاء.</li>
+    <li><a href="https://www.base.org/blog">base.org/blog</a> — المدونة الرسمية، وأي تحديث بعد كده هيظهر فيها الأول.</li>
+  </ul>
+  <p style="font-size:.88rem; color:var(--muted)">الصفحة دي شرح تعليمي، ومش نصيحة مالية ولا قانونية. المواعيد أهداف معلنة من Base وممكن تتغير. لو لقيت حاجة غلط أو اتغيرت، افتح Issue في الريبو.</p>
+</section>
+
+<footer>
+  <p><b>Base والتوقيعات بعد الكمّي</b> — صفحة شرح عربي مجانية، مفيش إعلانات ومفيش روابط دعوة ومفيش كلام عن الأسعار.</p>
+  <p>مكتوبة من منشورات Base الرسمية في ديسمبر 2026، للي عايز يفهم الخبر من غير ما حد يخوّفه.</p>
+</footer>
+
+</div>
+</body>
+</html>
